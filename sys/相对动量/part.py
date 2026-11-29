@@ -14,15 +14,11 @@ def part(loopback_n: int = 40, ma_n: int = 10, ref_stk: str = "sh000001",
          st_p: float = None,
          tm: TradeManager = _default_tm, mm: MoneyManagerBase = _default_mm, sp: SlippageBase = None):
     """
-    相对动量策略系统（Relative Returns Strategy · ChaoZhang · long-only A-share mapping）
+    相对动量策略系统
 
     比较个股与基准指数的动量，判断个股相对大盘强弱：当个股动量 MA 高于基准动量
     MA 时买入（赚相对超额），下穿时卖出。动量取 `(close - close[loopback_n]) /
-    close * 100`，各自做 `ma_n` 周期 SMA 平滑。仅做多（原策略 strategy.long）。
-
-    原策略含 `useStopAndIndexReturns` / `useStopAndIndexReturnsMa` 两个开关：二者
-    默认 true，即采用「个股/指数动量各自 MA」比较；为 false 时退化为「相对差
-    relativeReturns vs 其 MA」。本实现取默认形态（各自动量 MA 比较）。
+    close * 100`，各自做 `ma_n` 周期 SMA 平滑。仅做多。
 
     基准指数通过 `ref_stk` 指定，默认 `sh000001` 上证指数；SG 内经 `sm[ref_stk]`
     取数并按标的交易日轴对齐。
@@ -41,8 +37,10 @@ def part(loopback_n: int = 40, ma_n: int = 10, ref_stk: str = "sh000001",
     :return: SYS instance
     """
     local_hub = get_current_hub(__file__)
-    sg1 = get_part(f"{local_hub}.sg.买入相对动量强", loopback_n=loopback_n, ma_n=ma_n, ref_stk=ref_stk)
-    sg2 = get_part(f"{local_hub}.sg.卖出相对动量弱", loopback_n=loopback_n, ma_n=ma_n, ref_stk=ref_stk)
+    sg1 = get_part(f"{local_hub}.sg.买入相对动量强",
+                   loopback_n=loopback_n, ma_n=ma_n, ref_stk=ref_stk)
+    sg2 = get_part(f"{local_hub}.sg.卖出相对动量弱",
+                   loopback_n=loopback_n, ma_n=ma_n, ref_stk=ref_stk)
     sg = sg1 + sg2
     sg.set_param("alternate", True)
 
@@ -78,7 +76,8 @@ if __name__ == "__main__":
     my_sys = get_part(f"{local_hub}.sys.相对动量")
     print(my_sys)
 
-    my_tm = crtTM(Datetime(20180101), init_cash=100000, cost_func=TC_FixedA2017())
+    my_tm = crtTM(Datetime(20180101), init_cash=100000,
+                  cost_func=TC_FixedA2017())
     my_sys.tm = my_tm
     my_sys.run(sm['sz000001'], Query(Datetime(20180101)))
     print(my_sys.tm)
