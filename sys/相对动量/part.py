@@ -18,7 +18,7 @@ def part(loopback_n: int = 40, ma_n: int = 10, ref_stk: str = "sh000001",
 
     比较个股与基准指数的动量，判断个股相对大盘强弱：当个股动量 MA 高于基准动量
     MA 时买入（赚相对超额），下穿时卖出。动量取 `(close - close[loopback_n]) /
-    close * 100`，各自做 `ma_n` 周期 SMA 平滑。
+    close * 100`，各自做 `ma_n` 周期 SMA 平滑。仅做多。
 
     基准指数通过 `ref_stk` 指定，默认 `sh000001` 上证指数；SG 内经 `sm[ref_stk]`
     取数并按标的交易日轴对齐。
