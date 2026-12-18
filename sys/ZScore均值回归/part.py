@@ -10,7 +10,7 @@ _default_mm = MM_Nothing()
 _default_tm = crtTM()
 
 
-def part(n: int = 500, buy_th: float = -2.5, sell_th: float = 2.5,
+def part(n: int = 30, buy_th: float = -2.5, sell_th: float = 2.5,
          tm: TradeManager = _default_tm, mm: MoneyManagerBase = _default_mm, sp: SlippageBase = None):
     """
     Z-Score mean-reversion system (long-only A-share mapping).
