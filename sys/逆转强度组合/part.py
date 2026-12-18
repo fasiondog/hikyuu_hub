@@ -17,7 +17,7 @@ def part(length: int = 14, k_smoothing: int = 1, d_length: int = 3,
          mm: MoneyManagerBase = _default_mm, sp: SlippageBase = None):
     """
     逆转 + 相对强度组合策略系统（Combo 123 Reversal & Comparative Relative
-    Strength · ChaoZhang/HPotter · long-only A-share mapping）
+    Strength - long-only A-share mapping）
 
     双因子同向确认：Ulf Jensen 逆转因子（V 形反转 + 9 日 stochastic 快/慢线交叉
     且动能过阈值）与相对强弱因子（归一化 RS 过超买/超卖带）同时给同一方向信号才

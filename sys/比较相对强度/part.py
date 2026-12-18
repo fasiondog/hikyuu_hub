@@ -15,8 +15,7 @@ def part(n: int = 10, band_n: int = 250, buy_pct: float = 0.9,
          tm: TradeManager = _default_tm, mm: MoneyManagerBase = _default_mm,
          sp: SlippageBase = None):
     """
-    比较相对强度策略系统（Comparative Relative Strength · ChaoZhang/HPotter ·
-    long-only A-share mapping）
+    比较相对强度策略系统（Comparative Relative Strength - long-only A-share mapping）
 
     比较个股与基准指数的相对强弱：强弱比 RS = SMA(close_stock / close_benchmark, n)
     在滚动 band_n 窗口内归一化到 [0,1]，上穿超买阈值买入、下穿超卖阈值卖出，赚相对
